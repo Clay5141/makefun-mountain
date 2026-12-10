@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>When the Mountain Calls — ASCII Roguelike</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0f14;color:#e8eef4;
+font-family:ui-monospace,Menlo,Consolas,monospace}
+#wrap{display:flex;gap:14px;padding:14px;width:1280px;margin:0 auto}
+#left{flex:0 0 820px}h1{font-size:30px;margin:0 0 2px;color:#ffd75e;letter-spacing:1px}
+.sub{font-size:15px;color:#9fd8ff;margin-bottom:8px}
+#banner{font-size:19px;font-weight:bold;padding:7px 10px;border:2px solid #3a5a74;
+background:#122636;color:#bfe9ff;margin-bottom:8px;min-height:38px}
+body.storm #banner{border-color:#ff9d5c;background:#3a1d10;color:#ffd9a8}
+#map{font-size:19px;line-height:1.05;letter-spacing:2.5px;background:#060a0e;
+border:2px solid #33506b;padding:10px 12px;white-space:pre}
+body.storm #map{background:#140d12;border-color:#8a4b2a}
+#panel{flex:1;font-size:15px;line-height:1.38}
+.box{border:2px solid #33506b;background:#101a24;padding:10px 12px;margin-bottom:10px}
+.box b{color:#ffd75e}.lab{color:#8fb8d8;font-size:13px;letter-spacing:1px}
+.big{font-size:20px;font-weight:bold;color:#fff}
+#hpbar{color:#ff6b6b;font-size:19px;letter-spacing:2px}
+.have{color:#7dff8a}.miss{color:#7a8a99}
+#enc{border-color:#ffcf5c;background:#2a2110;display:none}
+#enc .big{color:#ffd75e}
+.choice{margin:4px 0;padding:4px 8px;background:#171106;border-left:5px solid #ffcf5c}
+#enc,#outcome{font-size:14.5px;line-height:1.35}
+#log{font-size:14px;color:#c7d7e4;min-height:86px}
+#legend{font-size:13.5px;color:#a9c2d6;line-height:1.5}
+#credits{font-size:13px;color:#8fb8d8;border-top:1px solid #33506b;padding-top:7px}
+#outcome{display:none;border-color:#7dff8a;background:#0e2413;font-size:18px}
+.k{color:#ffd75e;font-weight:bold}
+</style></head><body>
+<div id="wrap"><div id="left">
+<h1>WHEN THE MOUNTAIN CALLS</h1>
+<div class="sub">An original ASCII roguelike &middot; nine regions &middot; one quest &middot; gear decides &middot; the way back is not the way in</div>
+<div id="banner"></div><div id="map"></div>
+<div id="legend"></div>
+</div><div id="panel">
+<div class="box" id="status"></div>
+<div class="box" id="enc"></div>
+<div class="box" id="outcome"></div>
+<div class="box"><div class="lab">LOG</div><div id="log"></div></div>
+<div class="box" id="controls"></div>
+<div id="credits">ASCII art &amp; code: original, made for make.fun; no external assets, no libraries. Keys only, offline.</div>
+</div></div>
+<script type="module" src="src/main.js"></script>
+</body></html>
