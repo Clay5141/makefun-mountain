@@ -2,11 +2,14 @@
 // output directory, then writes dossier.json exactly as the vendored make.fun
 // library builds it from the copied trees.
 
-import { copyFileSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { chmodSync, copyFileSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const repo = process.cwd();
+// The grader runs this file with working directory /, the repository read-only
+// at MAKEFUN_BOT_DIR; never resolve repository paths from the working directory.
+const repo = process.env.MAKEFUN_BOT_DIR ?? dirname(fileURLToPath(import.meta.url));
 const output = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 function fail(message: string): never {
@@ -33,12 +36,15 @@ function isFile(path: string): boolean {
 /** Copies a directory tree, regular files only, preserving relative paths. */
 function copyTree(from: string, to: string): void {
   mkdirSync(to, { recursive: true });
+  chmodSync(to, 0o755);
   for (const entry of readdirSync(from, { withFileTypes: true })) {
     const src = join(from, entry.name);
     const dst = join(to, entry.name);
     if (entry.isDirectory()) copyTree(src, dst);
-    else if (entry.isFile()) copyFileSync(src, dst);
-    else fail(`${src}: a symbolic link or special file; only plain files and directories are handed in`);
+    else if (entry.isFile()) {
+      copyFileSync(src, dst);
+      chmodSync(dst, 0o644);
+    } else fail(`${src}: a symbolic link or special file; only plain files and directories are handed in`);
   }
 }
 
@@ -59,7 +65,9 @@ function main(): void {
     game_max_files: 993,
     game_max_bytes: 50331648,
   });
-  writeFileSync(join(output, 'dossier.json'), dossier);
+  const dossierPath = join(output, 'dossier.json');
+  writeFileSync(dossierPath, dossier);
+  chmodSync(dossierPath, 0o644);
 }
 
 try {
